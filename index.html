@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amit Pandit | Private Gallery</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#080b14;color:#f5f5f7;
+  font-family:Arial,sans-serif;min-height:100vh;
+}
+header{
+  padding:25px 7%;display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid #ffffff12;
+}
+.logo{font-size:22px;font-weight:800;letter-spacing:1px}
+.logo span{color:#c5a46d}
+button{
+  cursor:pointer;border:0;border-radius:10px;
+  padding:11px 17px;font-weight:bold;
+}
+.gold{background:#c5a46d;color:#101018}
+.outline{background:transparent;color:#eee;border:1px solid #ffffff35}
+.hero{padding:65px 7% 35px}
+.hero small{color:#c5a46d;letter-spacing:4px}
+.hero h1{font-size:clamp(35px,7vw,65px);margin:15px 0}
+.hero p{color:#9298a8;line-height:1.7}
+.toolbar{
+  padding:20px 7%;display:flex;gap:12px;
+  flex-wrap:wrap;align-items:center;
+}
+input,select{
+  background:#111725;color:white;border:1px solid #283044;
+  padding:13px;border-radius:10px;outline:none;
+}
+#search{flex:1;min-width:180px}
+.gallery{
+  padding:15px 7% 60px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:17px;
+}
+.photo{
+  position:relative;overflow:hidden;border-radius:15px;
+  background:#151b29;aspect-ratio:4/5;
+  border:1px solid #ffffff12;animation:appear .4s ease;
+}
+.photo img{
+  width:100%;height:100%;object-fit:cover;
+  transition:.4s;cursor:pointer;
+}
+.photo:hover img{transform:scale(1.06)}
+.photo .delete{
+  position:absolute;top:10px;right:10px;
+  background:#a83232;color:white;padding:8px 11px;
+}
+.photo .caption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:25px 12px 12px;
+  background:linear-gradient(transparent,#000d);
+  font-size:13px;
+}
+.empty{
+  grid-column:1/-1;text-align:center;padding:65px 10px;
+  color:#9298a8;line-height:2;
+}
+footer{
+  text-align:center;padding:25px;color:#747b8b;
+  border-top:1px solid #ffffff12;font-size:12px;
+}
+#login{
+  position:fixed;inset:0;background:#080b14;
+  display:flex;align-items:center;justify-content:center;
+  z-index:10;padding:20px;
+}
+.loginbox{
+  width:100%;max-width:360px;background:#111725;
+  border:1px solid #ffffff20;border-radius:20px;
+  padding:30px;text-align:center;
+}
+.loginbox h2{margin-bottom:10px}
+.loginbox p{color:#9298a8;margin-bottom:22px}
+.loginbox input{width:100%;margin-bottom:12px}
+#viewer{
+  display:none;position:fixed;inset:0;background:#000e;
+  z-index:20;align-items:center;justify-content:center;padding:20px;
+}
+#viewer img{max-width:95%;max-height:85vh;object-fit:contain}
+#viewer button{position:absolute;top:20px;right:20px}
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:500px){
+  header{padding:20px 5%}
+  .hero{padding:45px 5% 20px}
+  .toolbar{padding:15px 5%}
+  .gallery{padding:10px 5% 45px;gap:10px;
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+
+<body>
+
+<div id="login">
+  <div class="loginbox">
+    <div class="logo">AMIT <span>PANDIT</span></div>
+    <h2 style="margin-top:25px">Private Gallery</h2>
+    <p>Enter your admin password to continue.</p>
+    <input type="password" id="password" placeholder="Enter password">
+    <button class="gold" style="width:100%" onclick="login()">Unlock Gallery</button>
+    <p id="error" style="color:#ff7777;margin-top:12px"></p>
+  </div>
+</div>
+
+<header>
+  <div class="logo">AMIT <span>PANDIT</span></div>
+  <button class="outline" onclick="logout()">Lock Gallery</button>
+</header>
+
+<section class="hero">
+  <small>PERSONAL COLLECTION</small>
+  <h1>My Photo <span style="color:#c5a46d">Gallery.</span></h1>
+  <p>A collection of memories, moments and stories.</p>
+</section>
+
+<div class="toolbar">
+  <input id="search" placeholder="Search photos..." oninput="render()">
+  <select id="category" onchange="render()">
+    <option value="All">All photos</option>
+    <option value="Personal">Personal</option>
+    <option value="Travel">Travel</option>
+    <option value="Nature">Nature</option>
+    <option value="Other">Other</option>
+  </select>
+  <button class="gold" onclick="document.getElementById('files').click()">+ Add Photos</button>
+  <input type="file" id="files" accept="image/*" multiple hidden onchange="upload(event)">
+</div>
+
+<main class="gallery" id="gallery">
+  <div class="empty">Loading gallery...</div>
+</main>
+
+<footer>© 2026 AMIT PANDIT · PERSONAL PHOTO COLLECTION</footer>
+
+<div id="viewer" onclick="closeViewer()">
+  <button class="outline">Close ✕</button>
+  <img id="largeImage" onclick="event.stopPropagation()">
+</div>
+
+<script>
+// CHANGE THIS PASSWORD BEFORE USING THE WEBSITE
+const ADMIN_PASSWORD = "Amitp@ndit123";
+
+let db;
+
+const request = indexedDB.open("AmitPanditGallery",1);
+
+request.onupgradeneeded = function(e){
+  db=e.target.result;
+  if(!db.objectStoreNames.contains("photos")){
+    db.createObjectStore("photos",{keyPath:"id",autoIncrement:true});
+  }
+};
+
+request.onsuccess = function(e){
+  db=e.target.result;
+  render();
+};
+
+request.onerror = function(){
+  document.getElementById("gallery").innerHTML =
+  '<div class="empty">Unable to open photo storage in this browser.</div>';
+};
+
+function login(){
+  const value=document.getElementById("password").value;
+  if(value===ADMIN_PASSWORD){
+    sessionStorage.setItem("galleryUnlocked","yes");
+    document.getElementById("login").style.display="none";
+  }else{
+    document.getElementById("error").textContent="Incorrect password.";
+  }
+}
+
+function logout(){
+  sessionStorage.removeItem("galleryUnlocked");
+  document.getElementById("login").style.display="flex";
+  document.getElementById("password").value="";
+}
+
+if(sessionStorage.getItem("galleryUnlocked")==="yes"){
+  document.getElementById("login").style.display="none";
+}
+
+function upload(event){
+  const files=[...event.target.files];
+  if(!db || !files.length)return;
+
+  let completed=0;
+  files.forEach(file=>{
+    if(!file.type.startsWith("image/")){
+      completed++;
+      return;
+    }
+
+    const reader=new FileReader();
+    reader.onload=function(){
+      const transaction=db.transaction("photos","readwrite");
+      transaction.objectStore("photos").add({
+        name:file.name,
+        category:document.getElementById("category").value==="All"
+          ?"Personal":document.getElementById("category").value,
+        image:reader.result,
+        date:new Date().toISOString()
+      });
+      transaction.oncomplete=function(){
+        completed++;
+        if(completed===files.length)render();
+      };
+    };
+    reader.readAsDataURL(file);
+  });
+  event.target.value="";
+}
+
+function getPhotos(callback){
+  const transaction=db.transaction("photos","readonly");
+  const request=transaction.objectStore("photos").getAll();
+  request.onsuccess=()=>callback(request.result.reverse());
+}
+
+function render(){
+  if(!db)return;
+  getPhotos(photos=>{
+    const search=document.getElementById("search").value.toLowerCase();
+    const category=document.getElementById("category").value;
+    const filtered=photos.filter(p=>
+      p.name.toLowerCase().includes(search) &&
+      (category==="All" || p.category===category)
+    );
+
+    const gallery=document.getElementById("gallery");
+    gallery.innerHTML="";
+
+    if(!filtered.length){
+      gallery.innerHTML='<div class="empty">No photos found.<br>Upload your first memory.</div>';
+      return;
+    }
+
+    filtered.forEach(photo=>{
+      const card=document.createElement("div");
+      card.className="photo";
+
+      const img=document.createElement("img");
+      img.src=photo.image;
+      img.alt=photo.name;
+      img.onclick=()=>openViewer(photo.image);
+
+      const caption=document.createElement("div");
+      caption.className="caption";
+      caption.textContent=photo.name+" · "+photo.category;
+
+      const del=document.createElement("button");
+      del.className="delete";
+      del.textContent="Delete";
+      del.onclick=()=>deletePhoto(photo.id);
+
+      card.append(img,caption,del);
+      gallery.appendChild(card);
+    });
+  });
+}
+
+function deletePhoto(id){
+  if(!confirm("Delete this photo permanently from this browser?"))return;
+  const transaction=db.transaction("photos","readwrite");
+  transaction.objectStore("photos").delete(id);
+  transaction.oncomplete=render;
+}
+
+function openViewer(src){
+  document.getElementById("largeImage").src=src;
+  document.getElementById("viewer").style.display="flex";
+}
+
+function closeViewer(){
+  document.getElementById("viewer").style.display="none";
+}
+</script>
+</body>
+  </html>
+      
