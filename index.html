@@ -3,294 +3,485 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amit Pandit | Private Gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d1c">
+<title>AMIT PANDIT | Premium Gallery</title>
 
 <style>
+:root{
+ --bg:#090d1c;--panel:#151c32;--purple:#9675ff;
+ --cyan:#54d8ff;--text:#f5f6ff;--muted:#9ba5bd;
+}
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  background:#080b14;color:#f5f5f7;
-  font-family:Arial,sans-serif;min-height:100vh;
+ background:radial-gradient(ellipse at 10% 0%,#442c8055,transparent 38%),
+ radial-gradient(ellipse at 90% 30%,#12618b30,transparent 38%),var(--bg);
+ color:var(--text);font-family:Arial,sans-serif;min-height:100vh;
 }
-header{
-  padding:25px 7%;display:flex;justify-content:space-between;
-  align-items:center;border-bottom:1px solid #ffffff12;
+button,input,select{font:inherit}
+button{cursor:pointer}
+nav{
+ position:sticky;top:0;z-index:5;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:20px 6%;background:#0b1020db;
+ backdrop-filter:blur(18px);border-bottom:1px solid #ffffff15;
 }
-.logo{font-size:22px;font-weight:800;letter-spacing:1px}
-.logo span{color:#c5a46d}
-button{
-  cursor:pointer;border:0;border-radius:10px;
-  padding:11px 17px;font-weight:bold;
+.brand{font-weight:900;letter-spacing:2px;font-size:21px}
+.brand span{color:var(--cyan)}
+.navright{display:flex;align-items:center;gap:12px}
+.role{font-size:10px;letter-spacing:2px;color:var(--cyan)}
+.btn{
+ background:#ffffff0b;border:1px solid #ffffff25;color:white;
+ padding:11px 16px;border-radius:10px;
 }
-.gold{background:#c5a46d;color:#101018}
-.outline{background:transparent;color:#eee;border:1px solid #ffffff35}
-.hero{padding:65px 7% 35px}
-.hero small{color:#c5a46d;letter-spacing:4px}
-.hero h1{font-size:clamp(35px,7vw,65px);margin:15px 0}
-.hero p{color:#9298a8;line-height:1.7}
-.toolbar{
-  padding:20px 7%;display:flex;gap:12px;
-  flex-wrap:wrap;align-items:center;
+.btn:hover{border-color:var(--cyan);background:#54d8ff15}
+.primary{
+ color:white;border:0;border-radius:10px;padding:13px 19px;
+ font-weight:bold;background:linear-gradient(120deg,#7955ed,#258fca);
+ box-shadow:0 5px 25px #7855ed35;
 }
-input,select{
-  background:#111725;color:white;border:1px solid #283044;
-  padding:13px;border-radius:10px;outline:none;
+.primary:hover{filter:brightness(1.15);transform:translateY(-2px)}
+.hero{
+ padding:90px 8% 70px;position:relative;overflow:hidden;
 }
-#search{flex:1;min-width:180px}
+.hero:after{
+ content:"";position:absolute;width:350px;height:350px;
+ background:#7450ff22;filter:blur(90px);border-radius:50%;
+ right:8%;top:10%;pointer-events:none;
+}
+.tag{
+ color:var(--cyan);font-size:11px;letter-spacing:5px;
+ text-transform:uppercase;
+}
+.hero h1{
+ position:relative;z-index:1;
+ font-size:clamp(43px,8vw,88px);
+ line-height:1.08;margin:23px 0;
+ letter-spacing:-3px;
+}
+.hero h1 span{
+ background:linear-gradient(100deg,#9d83ff,#52dcff);
+ -webkit-background-clip:text;color:transparent;
+}
+.hero p{max-width:480px;color:var(--muted);line-height:1.8;font-size:15px}
+.hero-info{display:flex;gap:35px;margin-top:35px;flex-wrap:wrap}
+.stat strong{display:block;font-size:20px}
+.stat small{color:var(--muted);font-size:10px;letter-spacing:2px}
+main{padding:35px 6% 80px}
+.sectionhead{
+ display:flex;align-items:end;justify-content:space-between;
+ flex-wrap:wrap;gap:18px;margin-bottom:27px;
+}
+.sectionhead h2{font-size:28px}
+.sectionhead p{color:var(--muted);font-size:13px;margin-top:7px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.tools input,.tools select{
+ background:#151c32;border:1px solid #ffffff20;
+ color:white;border-radius:10px;padding:13px;outline:none;
+}
+.tools input{flex:1;min-width:180px}
+.tools select option{background:#151c32}
 .gallery{
-  padding:15px 7% 60px;
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
-  gap:17px;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
 }
-.photo{
-  position:relative;overflow:hidden;border-radius:15px;
-  background:#151b29;aspect-ratio:4/5;
-  border:1px solid #ffffff12;animation:appear .4s ease;
+.card{
+ position:relative;overflow:hidden;aspect-ratio:4/5;
+ border-radius:16px;background:#151c32;
+ border:1px solid #ffffff1c;
+ box-shadow:0 12px 35px #0004;
+ animation:show .4s ease;
 }
-.photo img{
-  width:100%;height:100%;object-fit:cover;
-  transition:.4s;cursor:pointer;
+.card img{
+ width:100%;height:100%;object-fit:cover;display:block;
+ cursor:zoom-in;transition:transform .5s;
 }
-.photo:hover img{transform:scale(1.06)}
-.photo .delete{
-  position:absolute;top:10px;right:10px;
-  background:#a83232;color:white;padding:8px 11px;
+.card:hover img{transform:scale(1.07)}
+.cardbottom{
+ position:absolute;bottom:0;left:0;right:0;
+ padding:35px 13px 13px;
+ background:linear-gradient(transparent,#080c1cee);
 }
-.photo .caption{
-  position:absolute;bottom:0;left:0;right:0;
-  padding:25px 12px 12px;
-  background:linear-gradient(transparent,#000d);
-  font-size:13px;
+.cardbottom h3{font-size:14px;overflow-wrap:anywhere}
+.cardbottom p{font-size:11px;color:#b8c1d5;margin-top:5px}
+.actions{
+ position:absolute;top:10px;left:10px;right:10px;
+ display:flex;justify-content:space-between;gap:6px;
 }
+.action{
+ border:1px solid #ffffff35;background:#101629dd;
+ color:white;padding:8px 10px;border-radius:8px;font-size:11px;
+}
+.action:hover{background:#7657d9}
+.delete{background:#9c3047dd}
 .empty{
-  grid-column:1/-1;text-align:center;padding:65px 10px;
-  color:#9298a8;line-height:2;
+ grid-column:1/-1;text-align:center;
+ padding:65px 15px;border:1px dashed #ffffff25;
+ border-radius:16px;color:var(--muted);line-height:2;
 }
 footer{
-  text-align:center;padding:25px;color:#747b8b;
-  border-top:1px solid #ffffff12;font-size:12px;
+ padding:28px 6%;border-top:1px solid #ffffff15;
+ display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+ color:var(--muted);font-size:12px;
 }
 #login{
-  position:fixed;inset:0;background:#080b14;
-  display:flex;align-items:center;justify-content:center;
-  z-index:10;padding:20px;
+ position:fixed;inset:0;z-index:20;
+ display:flex;align-items:center;justify-content:center;padding:20px;
+ background:radial-gradient(ellipse at 50% 0%,#7149d655,transparent 55%),#080c19;
 }
 .loginbox{
-  width:100%;max-width:360px;background:#111725;
-  border:1px solid #ffffff20;border-radius:20px;
-  padding:30px;text-align:center;
+ width:100%;max-width:390px;padding:36px 28px;
+ border-radius:22px;background:#ffffff0b;
+ border:1px solid #ffffff24;backdrop-filter:blur(22px);
+ box-shadow:0 25px 90px #0008;text-align:center;
 }
-.loginbox h2{margin-bottom:10px}
-.loginbox p{color:#9298a8;margin-bottom:22px}
-.loginbox input{width:100%;margin-bottom:12px}
+.loginbox .brand{font-size:26px}
+.loginbox h2{font-size:27px;margin:32px 0 9px}
+.loginbox p{color:var(--muted);font-size:13px;line-height:1.7}
+.passrow{display:flex;gap:8px;margin:24px 0 13px}
+.passrow input{
+ flex:1;min-width:0;padding:14px;border-radius:10px;
+ border:1px solid #ffffff25;background:#090e1e;color:white;
+ outline:none;
+}
+.passrow button{
+ padding:0 13px;background:#ffffff10;
+ border:1px solid #ffffff25;color:var(--cyan);border-radius:10px;
+}
+.loginbox .primary{width:100%}
+#error{color:#ff8585;margin-top:12px;min-height:17px}
+.loginbox .note{margin-top:25px;font-size:10px;letter-spacing:2px}
 #viewer{
-  display:none;position:fixed;inset:0;background:#000e;
-  z-index:20;align-items:center;justify-content:center;padding:20px;
+ position:fixed;inset:0;z-index:30;display:none;
+ align-items:center;justify-content:center;
+ padding:60px 15px 20px;background:#03050cee;
 }
-#viewer img{max-width:95%;max-height:85vh;object-fit:contain}
-#viewer button{position:absolute;top:20px;right:20px}
-@keyframes appear{
-  from{opacity:0;transform:translateY(12px)}
-  to{opacity:1;transform:translateY(0)}
+#viewer img{max-width:100%;max-height:100%;object-fit:contain}
+#viewer button{
+ position:absolute;top:15px;right:15px;
 }
-@media(max-width:500px){
-  header{padding:20px 5%}
-  .hero{padding:45px 5% 20px}
-  .toolbar{padding:15px 5%}
-  .gallery{padding:10px 5% 45px;gap:10px;
-  grid-template-columns:repeat(2,minmax(0,1fr))}
+#toast{
+ display:none;position:fixed;bottom:20px;left:50%;
+ transform:translateX(-50%);z-index:50;
+ background:#202c49;border:1px solid #ffffff30;
+ padding:13px 19px;border-radius:10px;font-size:13px;
+}
+@keyframes show{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:750px){
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .hero{padding:70px 6% 55px}
+ main{padding:35px 5% 60px}
+ nav{padding:17px 5%}
+}
+@media(max-width:430px){
+ .brand{font-size:16px}.role{font-size:8px}
+ .navright{gap:6px}.btn{padding:9px;font-size:11px}
+ .hero h1{letter-spacing:-2px}
+ .gallery{gap:9px}.card{border-radius:11px}
+ .actions{top:6px;left:6px;right:6px}
+ .action{padding:7px;font-size:10px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- LOGIN -->
 <div id="login">
-  <div class="loginbox">
-    <div class="logo">AMIT <span>PANDIT</span></div>
-    <h2 style="margin-top:25px">Private Gallery</h2>
-    <p>Enter your admin password to continue.</p>
-    <input type="password" id="password" placeholder="Enter password">
-    <button class="gold" style="width:100%" onclick="login()">Unlock Gallery</button>
-    <p id="error" style="color:#ff7777;margin-top:12px"></p>
+ <div class="loginbox">
+  <div class="brand">AMIT <span style="color:#54d8ff">PANDIT</span></div>
+  <h2>Welcome Back</h2>
+  <p>Your memories. Your personal collection.</p>
+  <div class="passrow">
+   <input type="password" id="password" placeholder="Enter password"
+    onkeydown="if(event.key==='Enter')login()">
+   <button onclick="togglePassword(this)">Show</button>
   </div>
+  <button class="primary" onclick="login()">ENTER GALLERY →</button>
+  <div id="error"></div>
+  <p class="note">PRIVATE PHOTOGRAPHY COLLECTION</p>
+ </div>
 </div>
 
-<header>
-  <div class="logo">AMIT <span>PANDIT</span></div>
-  <button class="outline" onclick="logout()">Lock Gallery</button>
-</header>
+<nav>
+ <div class="brand">AMIT <span>PANDIT</span></div>
+ <div class="navright">
+  <span class="role" id="roleLabel">GALLERY</span>
+  <button class="btn" onclick="logout()">Lock</button>
+ </div>
+</nav>
 
 <section class="hero">
-  <small>PERSONAL COLLECTION</small>
-  <h1>My Photo <span style="color:#c5a46d">Gallery.</span></h1>
-  <p>A collection of memories, moments and stories.</p>
+ <div class="tag">✦ MY PERSONAL COLLECTION</div>
+ <h1>Capture Life.<br><span>Keep Memories.</span></h1>
+ <p>A place for my photographs, favourite moments and unforgettable memories.</p>
+ <div class="hero-info">
+  <div class="stat"><strong id="heroCount">0</strong><small>PHOTOGRAPHS</small></div>
+  <div class="stat"><strong>2026</strong><small>ESTABLISHED</small></div>
+  <div class="stat"><strong>AP</strong><small>PERSONAL BRAND</small></div>
+ </div>
 </section>
 
-<div class="toolbar">
-  <input id="search" placeholder="Search photos..." oninput="render()">
-  <select id="category" onchange="render()">
-    <option value="All">All photos</option>
-    <option value="Personal">Personal</option>
-    <option value="Travel">Travel</option>
-    <option value="Nature">Nature</option>
-    <option value="Other">Other</option>
-  </select>
-  <button class="gold" onclick="document.getElementById('files').click()">+ Add Photos</button>
-  <input type="file" id="files" accept="image/*" multiple hidden onchange="upload(event)">
-</div>
+<main>
+ <div class="sectionhead">
+  <div>
+   <h2>Explore Gallery ✦</h2>
+   <p id="photoCount">Your photographs in one place.</p>
+  </div>
+  <button class="primary" id="uploadButton"
+   onclick="document.getElementById('fileInput').click()">＋ Upload Photos</button>
+  <input type="file" id="fileInput" accept="image/*" multiple hidden
+   onchange="uploadPhotos(event)">
+ </div>
 
-<main class="gallery" id="gallery">
-  <div class="empty">Loading gallery...</div>
+ <div class="tools">
+  <input id="search" placeholder="⌕  Search photographs..." oninput="render()">
+  <select id="category" onchange="render()">
+   <option value="All">All Categories</option>
+   <option value="Personal">Personal</option>
+   <option value="Travel">Travel</option>
+   <option value="Nature">Nature</option>
+   <option value="Other">Other</option>
+  </select>
+ </div>
+
+ <div class="gallery" id="gallery">
+  <div class="empty">Loading your collection...</div>
+ </div>
 </main>
 
-<footer>© 2026 AMIT PANDIT · PERSONAL PHOTO COLLECTION</footer>
+<footer>
+ <strong>AMIT PANDIT</strong>
+ <span>© 2026 · ALL MEMORIES MATTER</span>
+</footer>
 
 <div id="viewer" onclick="closeViewer()">
-  <button class="outline">Close ✕</button>
-  <img id="largeImage" onclick="event.stopPropagation()">
+ <button class="btn" onclick="closeViewer()">✕ Close</button>
+ <img id="largeImage" onclick="event.stopPropagation()">
 </div>
+<div id="toast"></div>
 
 <script>
-// CHANGE THIS PASSWORD BEFORE USING THE WEBSITE
-const ADMIN_PASSWORD = "Amitp@ndit123";
+/* CHANGE YOUR PASSWORDS HERE */
+const ADMIN_PASSWORD = "Amitp@ndit@456";
+const USER_PASSWORD = "9701901997";
 
 let db;
 
 const request = indexedDB.open("AmitPanditGallery",1);
 
 request.onupgradeneeded = function(e){
-  db=e.target.result;
-  if(!db.objectStoreNames.contains("photos")){
-    db.createObjectStore("photos",{keyPath:"id",autoIncrement:true});
-  }
+ const database=e.target.result;
+ if(!database.objectStoreNames.contains("photos")){
+  database.createObjectStore("photos",{keyPath:"id",autoIncrement:true});
+ }
 };
 
-request.onsuccess = function(e){
-  db=e.target.result;
-  render();
+request.onsuccess=function(e){
+ db=e.target.result;
+ render();
 };
 
-request.onerror = function(){
-  document.getElementById("gallery").innerHTML =
-  '<div class="empty">Unable to open photo storage in this browser.</div>';
+request.onerror=function(){
+ showToast("Could not open browser storage.");
 };
+
+function togglePassword(button){
+ const field=document.getElementById("password");
+ const show=field.type==="password";
+ field.type=show?"text":"password";
+ button.textContent=show?"Hide":"Show";
+}
 
 function login(){
-  const value=document.getElementById("password").value;
-  if(value===ADMIN_PASSWORD){
-    sessionStorage.setItem("galleryUnlocked","yes");
-    document.getElementById("login").style.display="none";
-  }else{
-    document.getElementById("error").textContent="Incorrect password.";
-  }
+ const value=document.getElementById("password").value;
+
+ if(value===ADMIN_PASSWORD){
+  sessionStorage.setItem("galleryRole","admin");
+ }else if(value===USER_PASSWORD){
+  sessionStorage.setItem("galleryRole","user");
+ }else{
+  document.getElementById("error").textContent="Incorrect password.";
+  return;
+ }
+
+ document.getElementById("error").textContent="";
+ document.getElementById("login").style.display="none";
+ updateRoleUI();
+ render();
 }
 
 function logout(){
-  sessionStorage.removeItem("galleryUnlocked");
-  document.getElementById("login").style.display="flex";
-  document.getElementById("password").value="";
+ sessionStorage.removeItem("galleryRole");
+ document.getElementById("password").value="";
+ document.getElementById("login").style.display="flex";
 }
 
-if(sessionStorage.getItem("galleryUnlocked")==="yes"){
-  document.getElementById("login").style.display="none";
+function isAdmin(){
+ return sessionStorage.getItem("galleryRole")==="admin";
 }
 
-function upload(event){
-  const files=[...event.target.files];
-  if(!db || !files.length)return;
+function updateRoleUI(){
+ document.getElementById("roleLabel").textContent=
+  isAdmin()?"ADMIN MODE":"USER MODE";
+ document.getElementById("uploadButton").style.display=
+  isAdmin()?"inline-block":"none";
+}
 
-  let completed=0;
-  files.forEach(file=>{
-    if(!file.type.startsWith("image/")){
-      completed++;
-      return;
-    }
+function showToast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.style.display="block";
+ setTimeout(()=>el.style.display="none",2500);
+}
 
-    const reader=new FileReader();
-    reader.onload=function(){
-      const transaction=db.transaction("photos","readwrite");
-      transaction.objectStore("photos").add({
-        name:file.name,
-        category:document.getElementById("category").value==="All"
-          ?"Personal":document.getElementById("category").value,
-        image:reader.result,
-        date:new Date().toISOString()
-      });
-      transaction.oncomplete=function(){
-        completed++;
-        if(completed===files.length)render();
-      };
-    };
-    reader.readAsDataURL(file);
-  });
-  event.target.value="";
+function uploadPhotos(event){
+ if(!isAdmin())return showToast("Admin access required.");
+
+ const files=Array.from(event.target.files).filter(f=>f.type.startsWith("image/"));
+ if(!files.length)return showToast("Select image files.");
+
+ let finished=0,failed=0;
+
+ files.forEach(file=>{
+  const reader=new FileReader();
+  reader.onload=function(){
+   const tx=db.transaction("photos","readwrite");
+   tx.objectStore("photos").add({
+    name:file.name,
+    category:document.getElementById("category").value==="All"
+     ?"Personal":document.getElementById("category").value,
+    image:reader.result,
+    date:new Date().toISOString()
+   });
+   tx.oncomplete=()=>{finished++;done()};
+   tx.onerror=()=>{finished++;failed++;done()};
+  };
+  reader.onerror=()=>{finished++;failed++;done()};
+ });
+
+ function done(){
+  if(finished===files.length){
+   render();
+   showToast(failed?"Some photos could not be saved.":"Photos uploaded successfully!");
+  }
+ }
+ event.target.value="";
 }
 
 function getPhotos(callback){
-  const transaction=db.transaction("photos","readonly");
-  const request=transaction.objectStore("photos").getAll();
-  request.onsuccess=()=>callback(request.result.reverse());
+ const tx=db.transaction("photos","readonly");
+ const req=tx.objectStore("photos").getAll();
+ req.onsuccess=()=>callback(req.result.reverse());
 }
 
 function render(){
-  if(!db)return;
-  getPhotos(photos=>{
-    const search=document.getElementById("search").value.toLowerCase();
-    const category=document.getElementById("category").value;
-    const filtered=photos.filter(p=>
-      p.name.toLowerCase().includes(search) &&
-      (category==="All" || p.category===category)
-    );
+ if(!db)return;
+ updateRoleUI();
 
-    const gallery=document.getElementById("gallery");
-    gallery.innerHTML="";
+ getPhotos(photos=>{
+  const search=document.getElementById("search").value.toLowerCase();
+  const category=document.getElementById("category").value;
 
-    if(!filtered.length){
-      gallery.innerHTML='<div class="empty">No photos found.<br>Upload your first memory.</div>';
-      return;
-    }
+  const filtered=photos.filter(p=>
+   p.name.toLowerCase().includes(search)&&
+   (category==="All"||p.category===category)
+  );
 
-    filtered.forEach(photo=>{
-      const card=document.createElement("div");
-      card.className="photo";
+  document.getElementById("photoCount").textContent=
+   photos.length+" photographs in your collection";
+  document.getElementById("heroCount").textContent=photos.length;
 
-      const img=document.createElement("img");
-      img.src=photo.image;
-      img.alt=photo.name;
-      img.onclick=()=>openViewer(photo.image);
+  const gallery=document.getElementById("gallery");
+  gallery.innerHTML="";
 
-      const caption=document.createElement("div");
-      caption.className="caption";
-      caption.textContent=photo.name+" · "+photo.category;
+  if(!filtered.length){
+   gallery.innerHTML='<div class="empty">✦<br>No photographs found.<br>Upload your first memory.</div>';
+   return;
+  }
 
-      const del=document.createElement("button");
-      del.className="delete";
-      del.textContent="Delete";
-      del.onclick=()=>deletePhoto(photo.id);
+  filtered.forEach(photo=>{
+   const card=document.createElement("div");
+   card.className="card";
 
-      card.append(img,caption,del);
-      gallery.appendChild(card);
-    });
+   const img=document.createElement("img");
+   img.src=photo.image;
+   img.alt=photo.name;
+   img.loading="lazy";
+   img.onclick=()=>openViewer(photo.image);
+
+   const bottom=document.createElement("div");
+   bottom.className="cardbottom";
+
+   const title=document.createElement("h3");
+   title.textContent=photo.name;
+
+   const categoryText=document.createElement("p");
+   categoryText.textContent=photo.category;
+   bottom.append(title,categoryText);
+
+   const actions=document.createElement("div");
+   actions.className="actions";
+
+   const download=document.createElement("button");
+   download.className="action";
+   download.textContent="↓ Download";
+   download.onclick=()=>downloadPhoto(photo);
+   actions.appendChild(download);
+
+   if(isAdmin()){
+    const del=document.createElement("button");
+    del.className="action delete";
+    del.textContent="Delete";
+    del.onclick=()=>deletePhoto(photo.id);
+    actions.appendChild(del);
+   }
+
+   card.append(img,bottom,actions);
+   gallery.appendChild(card);
   });
+ });
+}
+
+function downloadPhoto(photo){
+ const link=document.createElement("a");
+ link.href=photo.image;
+ link.download=photo.name||"photo";
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ showToast("Download started.");
 }
 
 function deletePhoto(id){
-  if(!confirm("Delete this photo permanently from this browser?"))return;
-  const transaction=db.transaction("photos","readwrite");
-  transaction.objectStore("photos").delete(id);
-  transaction.oncomplete=render;
+ if(!isAdmin())return showToast("Admin access required.");
+ if(!confirm("Delete this photograph?"))return;
+
+ const tx=db.transaction("photos","readwrite");
+ tx.objectStore("photos").delete(id);
+ tx.oncomplete=()=>{
+  render();
+  showToast("Photograph deleted.");
+ };
 }
 
 function openViewer(src){
-  document.getElementById("largeImage").src=src;
-  document.getElementById("viewer").style.display="flex";
+ document.getElementById("largeImage").src=src;
+ document.getElementById("viewer").style.display="flex";
 }
 
 function closeViewer(){
-  document.getElementById("viewer").style.display="none";
+ document.getElementById("viewer").style.display="none";
+ document.getElementById("largeImage").src="";
 }
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeViewer();
+});
 </script>
+
 </body>
-  </html>
-      
+                                      </html>
+  
