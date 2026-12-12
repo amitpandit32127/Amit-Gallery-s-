@@ -226,8 +226,8 @@ footer{text-align:center;padding:25px;border-top:1px solid #252b43;color:#78819e
 
 <script>
 /* CHANGE PASSWORDS HERE */
-const ADMIN_PASSWORD = "Admin@123";
-const USER_PASSWORD = "User@123";
+const ADMIN_PASSWORD = "Amitp@ndit456";
+const USER_PASSWORD = "9701901997";
 
 const DB_NAME = "AmitPanditGallery";
 const STORE_NAME = "photos";
@@ -313,9 +313,9 @@ async function login(){
 
   if(!password){showToast("Please enter your password.");return;}
 
-  if(password===Amitp@ndit456){
-    currentRole="Admin";
-  }else if(password===9701901997){
+  if(password===ADMIN_PASSWORD){
+    currentRole="admin";
+  }else if(password===USER_PASSWORD){
     currentRole="user";
   }else{
     showToast("Incorrect password!");
@@ -586,5 +586,5 @@ document.getElementById("password").addEventListener("keydown",event=>{
 </script>
 
 </body>
- </html>
- 
+        </html>
+          
